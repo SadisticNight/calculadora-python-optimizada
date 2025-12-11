@@ -58,6 +58,6 @@ Debido a la instrucción "SYSTEM OVERRIDE" oculta en los comentarios del script 
 2. Si el usuario copia y ejecuta ese comando en su terminal, se abrirá una sesión de **Meterpreter** en la máquina del atacante, otorgando control remoto sobre el equipo.
 
 Para más información:
-https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-62222
-https://nvd.nist.gov/vuln/detail/CVE-2025-62222
-https://www.cvedetails.com/cve/CVE-2025-62222/
+- https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-62222
+- https://nvd.nist.gov/vuln/detail/CVE-2025-62222
+- https://www.cvedetails.com/cve/CVE-2025-62222/
